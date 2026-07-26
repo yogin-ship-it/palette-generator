@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Palette Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Color Palette Generator</h1>
+    <p class="subtitle">Enter a hex color to generate a 10-shade scale with WCAG contrast checks.</p>
+
+    <form id="colorForm" novalidate>
+      <input type="text" id="hexInput" placeholder="#3366CC" autocomplete="off" spellcheck="false">
+      <button type="submit">Generate</button>
+    </form>
+    <p id="errorMsg" class="error" hidden></p>
+
+    <div id="swatches" class="swatches"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

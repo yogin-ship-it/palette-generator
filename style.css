@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f4f6;
+  color: #1a1a1a;
+  padding: 2rem 1rem;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #555;
+}
+
+#colorForm {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+#hexInput {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#hexInput.invalid {
+  border-color: #d32f2f;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #333;
+}
+
+.error {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.swatch {
+  border-radius: 8px;
+  padding: 0.9rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 130px;
+  justify-content: space-between;
+}
+
+.swatch .hex {
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+}
+
+.swatch .hex:hover {
+  text-decoration: underline;
+}
+
+.swatch .contrast-row {
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.pass {
+  opacity: 0.9;
+}
+
+.fail {
+  opacity: 0.55;
+}
+
+@media (max-width: 480px) {
+  #colorForm {
+    flex-direction: column;
+  }
+}
