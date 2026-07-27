@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+html {
+  color-scheme: light;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -60,6 +64,24 @@ button:hover {
   color: #d32f2f;
   font-size: 0.9rem;
   margin: 0.25rem 0 1rem;
+}
+
+.copy-all-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.copy-all-msg {
+  font-size: 0.85rem;
+  color: #2e7d32;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.copy-all-msg.visible {
+  opacity: 1;
 }
 
 .swatches {

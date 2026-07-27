@@ -2,12 +2,40 @@ const form = document.getElementById('colorForm');
 const input = document.getElementById('hexInput');
 const errorMsg = document.getElementById('errorMsg');
 const swatchesContainer = document.getElementById('swatches');
+const copyAllRow = document.getElementById('copyAllRow');
+const copyAllBtn = document.getElementById('copyAllBtn');
+const copyAllMsg = document.getElementById('copyAllMsg');
 
-const BLEND_STEPS = [-0.8, -0.6, -0.45, -0.3, -0.15, 0, 0.15, 0.3, 0.5, 0.7];
+// Lightest (50) to darkest (900), matching Tailwind-style token naming.
+const SHADE_TOKENS = [
+  { name: '50', amount: 0.7 },
+  { name: '100', amount: 0.5 },
+  { name: '200', amount: 0.3 },
+  { name: '300', amount: 0.15 },
+  { name: '400', amount: 0 },
+  { name: '500', amount: -0.15 },
+  { name: '600', amount: -0.3 },
+  { name: '700', amount: -0.45 },
+  { name: '800', amount: -0.6 },
+  { name: '900', amount: -0.8 },
+];
+
+let currentShades = [];
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   generate(input.value);
+});
+
+copyAllBtn.addEventListener('click', () => {
+  if (!currentShades.length) return;
+  const lines = currentShades.map(({ name, hex }) => `  --color-${name}: ${hex};`).join('\n');
+  const cssBlock = `:root {\n${lines}\n}`;
+  navigator.clipboard.writeText(cssBlock).then(() => {
+    copyAllMsg.textContent = 'Copied!';
+    copyAllMsg.classList.add('visible');
+    setTimeout(() => copyAllMsg.classList.remove('visible'), 1200);
+  });
 });
 
 function generate(rawValue) {
@@ -17,7 +45,8 @@ function generate(rawValue) {
     return;
   }
   hideError();
-  renderSwatches(rgb);
+  currentShades = renderSwatches(rgb);
+  copyAllRow.hidden = false;
 }
 
 function showError(message) {
@@ -25,6 +54,8 @@ function showError(message) {
   errorMsg.hidden = false;
   input.classList.add('invalid');
   swatchesContainer.innerHTML = '';
+  copyAllRow.hidden = true;
+  currentShades = [];
 }
 
 function hideError() {
@@ -82,10 +113,12 @@ const AA_THRESHOLD = 4.5;
 
 function renderSwatches(baseRgb) {
   swatchesContainer.innerHTML = '';
+  const shades = [];
 
-  BLEND_STEPS.forEach((amount) => {
+  SHADE_TOKENS.forEach(({ name, amount }) => {
     const shadeRgb = blend(baseRgb, amount);
     const hex = rgbToHex(shadeRgb);
+    shades.push({ name, hex });
 
     const whiteRatio = contrastRatio(shadeRgb, WHITE);
     const blackRatio = contrastRatio(shadeRgb, BLACK);
@@ -126,4 +159,6 @@ function renderSwatches(baseRgb) {
     card.appendChild(blackRow);
     swatchesContainer.appendChild(card);
   });
+
+  return shades;
 }
